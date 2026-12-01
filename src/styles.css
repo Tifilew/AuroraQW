@@ -1,0 +1,2404 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap');
+
+/* ==============================
+   1. ОСНОВА
+============================== */
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #f2f2f2;
+  background: #101010;
+
+  --bg: #101010;
+  --surface: #181818;
+  --surface-2: #202020;
+  --surface-3: #292929;
+  --border: #303030;
+  --text: #f2f2f2;
+  --muted: #929292;
+  --red: #df3838;
+  --red-hover: #c52e2e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+  cursor: pointer;
+}
+
+button:disabled,
+input:disabled {
+  cursor: not-allowed;
+  opacity: .55;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid #999;
+  outline-offset: 3px;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* ==============================
+   2. ОБЩИЕ ЭЛЕМЕНТЫ
+============================== */
+
+.shell {
+  width: min(1160px, calc(100% - 64px));
+  margin-inline: auto;
+}
+
+.landing-page {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background: #101010;
+  isolation: isolate;
+}
+
+.landing-page > main,
+.site-header,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+h1,
+h2,
+h3,
+p {
+  overflow-wrap: break-word;
+}
+
+p {
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ==============================
+   3. ФОН
+============================== */
+
+.aurora-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: #101010;
+}
+
+.aurora-orb {
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  background: #292929;
+  filter: blur(100px);
+  opacity: .12;
+}
+
+.orb-one {
+  top: -180px;
+  left: 10%;
+}
+
+.orb-two {
+  top: 20%;
+  right: -200px;
+}
+
+.orb-three {
+  bottom: -180px;
+  left: 45%;
+}
+
+.aurora-grid {
+  display: none;
+}
+
+.aurora-subtle {
+  opacity: .25;
+}
+
+/* ==============================
+   4. ЛОГОТИП
+============================== */
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #f5f5f5;
+  font-family: 'Manrope', sans-serif;
+  font-size: 19px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.brand-light {
+  color: #929292;
+  font-weight: 500;
+}
+
+.brand-link {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.brand-mark {
+  position: relative;
+  display: grid;
+  width: 31px;
+  height: 31px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 9px;
+  background: #414141;
+}
+
+.brand-mark::before,
+.brand-mark::after,
+.brand-mark span {
+  position: absolute;
+  content: '';
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid white;
+  border-radius: 50%;
+  transform: rotate(45deg);
+}
+
+.brand-mark::after {
+  width: 7px;
+  height: 17px;
+  transform: rotate(-38deg);
+}
+
+.brand-mark span {
+  width: 3px;
+  height: 3px;
+  border: 0;
+  background: white;
+}
+
+.brand-compact {
+  font-size: 13px;
+  gap: 7px;
+}
+
+.brand-compact .brand-mark {
+  width: 25px;
+  height: 25px;
+}
+
+/* ==============================
+   5. КНОПКИ
+============================== */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 43px;
+  padding: 11px 17px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: #252525;
+  color: #f5f5f5;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  transition: background .2s, border-color .2s, transform .2s;
+}
+
+.button:hover {
+  background: #333;
+  border-color: #505050;
+}
+
+.button:active {
+  transform: scale(.98);
+}
+
+.button-primary {
+  background: var(--red);
+  border-color: var(--red);
+  color: white;
+}
+
+.button-primary:hover {
+  background: var(--red-hover);
+  border-color: var(--red-hover);
+}
+
+.button-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: #aaa;
+}
+
+.button-ghost:hover {
+  background: #252525;
+  color: white;
+}
+
+.button-outline {
+  background: #202020;
+  border-color: #383838;
+  color: #eee;
+}
+
+.button-outline:hover {
+  background: #303030;
+}
+
+.button-large {
+  min-height: 49px;
+  padding: 14px 21px;
+}
+
+/* ==============================
+   6. ШАПКА
+============================== */
+
+.site-header {
+  min-height: 84px;
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: 35px;
+  border-bottom: 1px solid #292929;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 3vw, 35px);
+}
+
+.site-nav a {
+  color: #999;
+  font-size: 13px;
+  white-space: nowrap;
+  transition: color .2s;
+}
+
+.site-nav a:hover {
+  color: white;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.header-login {
+  color: #ccc;
+}
+
+.header-signup {
+  background: var(--red);
+  border-color: var(--red);
+}
+
+.header-signup:hover {
+  background: var(--red-hover);
+}
+
+.mobile-menu-button {
+  display: none;
+}
+
+/* ==============================
+   7. HERO
+============================== */
+
+.hero-section {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(35px, 6vw, 75px);
+  padding-top: 95px;
+  padding-bottom: 100px;
+}
+
+.hero-copy {
+  min-width: 0;
+  max-width: 520px;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: #aaa;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  line-height: 1.7;
+}
+
+.eyebrow-pulse {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #aaa;
+}
+
+.hero-copy h1 {
+  margin: 25px 0 20px;
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(40px, 5vw, 66px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -2.5px;
+}
+
+.gradient-text {
+  color: #aaa;
+  background: none;
+  -webkit-text-fill-color: initial;
+}
+
+.hero-description {
+  max-width: 455px;
+  margin: 0;
+  color: #999;
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 29px;
+}
+
+.hero-note {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 28px;
+  color: #888;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.note-icon {
+  display: inline-flex;
+  color: #aaa;
+}
+
+/* ==============================
+   8. ПРЕДПРОСМОТР
+============================== */
+
+.hero-visual {
+  position: relative;
+  min-width: 0;
+  padding: 34px 0;
+}
+
+.visual-glow {
+  position: absolute;
+  inset: 15%;
+  z-index: -1;
+  border-radius: 50%;
+  background: #333;
+  filter: blur(90px);
+  opacity: .12;
+}
+
+.preview-window {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #383838;
+  border-radius: 15px;
+  background: #171717;
+  box-shadow: 0 25px 75px rgba(0,0,0,.4);
+}
+
+.preview-topbar {
+  height: 43px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  border-bottom: 1px solid #303030;
+  background: #1d1d1d;
+  color: #888;
+  font-size: 10px;
+}
+
+.preview-topbar > svg {
+  justify-self: end;
+}
+
+.window-dots {
+  display: flex;
+  gap: 5px;
+}
+
+.window-dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #555;
+}
+
+.preview-content {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  min-height: 365px;
+}
+
+.preview-sidebar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+  padding: 17px 7px;
+  border-right: 1px solid #303030;
+  background: #151515;
+}
+
+.preview-sidebar .brand {
+  justify-content: center;
+}
+
+.preview-sidebar .brand-compact > span:last-child {
+  display: none;
+}
+
+.preview-side-icons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.preview-side-icons span {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  color: #777;
+}
+
+.preview-side-icons span.active {
+  background: #303030;
+  color: white;
+}
+
+.preview-avatar {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  margin-top: auto;
+  place-items: center;
+  border-radius: 50%;
+  background: #444;
+  font-size: 12px;
+}
+
+.preview-main {
+  min-width: 0;
+  padding: 17px;
+}
+
+.preview-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 13px;
+}
+
+.preview-heading small {
+  color: #888;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.preview-heading h3 {
+  margin: 4px 0 0;
+  font-size: 16px;
+}
+
+.preview-add {
+  width: 29px;
+  height: 29px;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  border: 1px solid #3b3b3b;
+  border-radius: 8px;
+  color: #aaa;
+}
+
+.preview-chat {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 10px 8px;
+  border-radius: 8px;
+}
+
+.preview-chat.selected {
+  background: #292929;
+}
+
+.avatar {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 12px;
+  background: #414141;
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.preview-chat .avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  font-size: 11px;
+}
+
+.avatar-violet,
+.avatar-blue,
+.avatar-orange,
+.avatar-green {
+  background: #414141;
+  color: #eee;
+}
+
+.preview-chat-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 4px;
+}
+
+.preview-chat-copy b {
+  overflow: hidden;
+  color: #eee;
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.preview-chat-copy span {
+  overflow: hidden;
+  color: #888;
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.preview-chat time {
+  align-self: start;
+  color: #777;
+  font-size: 8px;
+  white-space: nowrap;
+}
+
+/* Мини-диалог в превью */
+
+.preview-conversation {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin-top: 14px;
+  padding: 13px;
+  border: 1px solid #303030;
+  border-radius: 11px;
+  background: #1d1d1d;
+}
+
+.conversation-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #303030;
+}
+
+.conversation-title > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.conversation-title b {
+  font-size: 10px;
+}
+
+.conversation-title span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #999;
+  font-size: 9px;
+}
+
+.conversation-title span i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #aaa;
+}
+
+.message-bubble {
+  display: flex;
+  flex-direction: column;
+  width: fit-content;
+  max-width: 85%;
+  padding: 9px 11px;
+  border: 1px solid #383838;
+  border-radius: 10px;
+  background: #292929;
+  color: #eee;
+  font-size: 10px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.bubble-in {
+  align-self: flex-start;
+}
+
+.bubble-out {
+  align-self: flex-end;
+  background: #363636;
+}
+
+.preview-input {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #383838;
+  border-radius: 8px;
+  color: #777;
+  font-size: 9px;
+}
+
+/* Плавающие подписи */
+
+.floating-chip {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100% - 20px);
+  padding: 11px 14px;
+  border: 1px solid #444;
+  border-radius: 10px;
+  background: #222;
+  color: #ddd;
+  font-size: 11px;
+  box-shadow: 0 10px 35px rgba(0,0,0,.3);
+}
+
+.chip-top {
+  top: 0;
+  right: -12px;
+}
+
+.chip-bottom {
+  bottom: 0;
+  left: -12px;
+}
+
+/* ==============================
+   9. ПОЛОСА МЕЖДУ СЕКЦИЯМИ
+============================== */
+
+.trust-strip {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 26px 0;
+}
+
+.trust-strip span {
+  flex-shrink: 0;
+  color: #888;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-align: center;
+}
+
+.trust-line {
+  height: 1px;
+  flex: 1;
+  background: #303030;
+}
+
+/* ==============================
+   10. О ПРОЕКТЕ
+============================== */
+
+.about-section {
+  padding-top: 100px;
+  padding-bottom: 100px;
+  border-bottom: 1px solid #292929;
+}
+
+.section-kicker {
+  margin-bottom: 28px;
+  color: #888;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 65px;
+}
+
+.about-grid h2,
+.features-heading h2 {
+  margin: 0;
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1.2;
+  letter-spacing: -1.5px;
+}
+
+.muted-heading {
+  color: #888;
+}
+
+.about-copy {
+  max-width: 490px;
+}
+
+.about-copy p {
+  margin: 0 0 17px;
+  font-size: 14px;
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  color: #ddd;
+  font-size: 13px;
+  transition: color .2s;
+}
+
+.text-link:hover {
+  color: white;
+}
+
+/* ==============================
+   11. ВОЗМОЖНОСТИ
+============================== */
+
+.features-section {
+  padding-top: 95px;
+  padding-bottom: 100px;
+}
+
+.features-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 30px;
+  margin-bottom: 35px;
+}
+
+.features-heading p {
+  max-width: 320px;
+  margin: 0;
+  font-size: 13px;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.feature-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 220px;
+  overflow: hidden;
+  padding: 25px;
+  border: 1px solid #303030;
+  border-radius: 13px;
+  background: #191919;
+  transition: background .2s, border-color .2s;
+}
+
+.feature-card:hover {
+  background: #202020;
+  border-color: #484848;
+}
+
+.feature-wide {
+  grid-column: span 2;
+  min-height: 190px;
+}
+
+.feature-icon {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 20px;
+  border: 1px solid #444;
+  border-radius: 11px;
+  background: #292929;
+  color: #ddd;
+}
+
+.violet-icon,
+.blue-icon,
+.pink-icon {
+  color: #ddd;
+}
+
+.feature-card h3 {
+  margin: 0 0 9px;
+  font-size: 17px;
+}
+
+.feature-card p {
+  max-width: 350px;
+  margin: 0;
+  font-size: 12px;
+}
+
+.feature-art {
+  position: absolute;
+  right: 25px;
+  bottom: 25px;
+  width: 130px;
+  height: 75px;
+  border: 1px solid #393939;
+  border-radius: 10px;
+  background: #222;
+}
+
+.art-line {
+  width: 65%;
+  height: 5px;
+  margin: 15px 12px 8px;
+  border-radius: 5px;
+  background: #666;
+}
+
+.art-line.short {
+  width: 40%;
+  margin-top: 0;
+  background: #444;
+}
+
+.art-bubble {
+  width: 35%;
+  height: 15px;
+  margin: 10px 12px 0 auto;
+  border-radius: 5px;
+  background: #555;
+}
+
+.mini-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding: 10px;
+  border: 1px solid #383838;
+  border-radius: 8px;
+  color: #888;
+  font-size: 10px;
+}
+
+.mini-aurora {
+  height: 38px;
+  margin-top: auto;
+  border: 1px solid #383838;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #242424, #454545, #242424);
+}
+
+/* ==============================
+   12. ПОДВАЛ
+============================== */
+
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding-top: 30px;
+  padding-bottom: 30px;
+  border-top: 1px solid #292929;
+}
+
+.site-footer > a:not(.brand) {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #aaa;
+  font-size: 12px;
+}
+
+.site-footer > span {
+  color: #777;
+  font-size: 11px;
+}
+
+/* ==============================
+   13. ОКНО АВТОРИЗАЦИИ
+============================== */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+  padding: 22px;
+  background: rgba(0,0,0,.8);
+  backdrop-filter: blur(7px);
+}
+
+.auth-modal {
+  position: relative;
+  width: min(100%, 430px);
+  max-height: calc(100dvh - 44px);
+  overflow-y: auto;
+  padding: 35px;
+  border: 1px solid #383838;
+  border-radius: 16px;
+  background: #191919;
+  box-shadow: 0 25px 90px rgba(0,0,0,.55);
+}
+
+.auth-modal > .brand {
+  margin-bottom: 24px;
+}
+
+.icon-button {
+  width: 36px;
+  height: 36px;
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #383838;
+  border-radius: 9px;
+  background: #252525;
+  color: #aaa;
+}
+
+.icon-button svg {
+  width: 17px;
+  height: 17px;
+}
+
+.icon-button:hover {
+  background: #363636;
+  color: white;
+}
+
+.auth-modal > .icon-button {
+  position: absolute;
+  top: 17px;
+  right: 17px;
+}
+
+.auth-modal h2 {
+  margin: 0 0 8px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 27px;
+  line-height: 1.3;
+}
+
+.auth-modal > p {
+  margin: 0 0 22px;
+  font-size: 13px;
+}
+
+.auth-modal form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.auth-modal label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #ccc;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.auth-modal input {
+  width: 100%;
+  min-width: 0;
+  height: 46px;
+  padding: 0 13px;
+  border: 1px solid #393939;
+  border-radius: 8px;
+  outline: none;
+  background: #222;
+  color: white;
+}
+
+.auth-modal input:focus {
+  border-color: #888;
+}
+
+.auth-modal input::placeholder {
+  color: #777;
+}
+
+.auth-modal form > .button {
+  width: 100%;
+  margin-top: 4px;
+  background: var(--red);
+  border-color: var(--red);
+}
+
+.auth-modal form > .button:hover {
+  background: var(--red-hover);
+}
+
+.auth-modal > .text-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #aaa;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.form-error {
+  margin: 0;
+  color: #ff7777;
+  font-size: 12px;
+}
+
+/* ==============================
+   14. СТРАНИЦА МЕССЕНДЖЕРА
+============================== */
+
+.messenger-page {
+  position: relative;
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  width: 100%;
+  height: 100dvh;
+  min-height: 540px;
+  overflow: hidden;
+  background: #101010;
+}
+
+.messenger-page > .aurora-backdrop {
+  display: none;
+}
+
+/* Левая панель */
+
+.messenger-sidebar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  padding: 23px 17px;
+  border-right: 1px solid #303030;
+  background: #171717;
+}
+
+.messenger-sidebar > .brand {
+  flex-shrink: 0;
+  padding: 2px 3px 9px;
+}
+
+.messenger-user {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #333;
+  border-radius: 10px;
+  background: #202020;
+}
+
+.messenger-user > div:last-child {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 4px;
+}
+
+.messenger-user b {
+  overflow: hidden;
+  color: #eee;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.messenger-user span {
+  overflow: hidden;
+  color: #888;
+  font-size: 11px;
+  text-overflow: ellipsis;
+}
+
+/* Поиск */
+
+.chat-search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid #363636;
+  border-radius: 9px;
+  background: #222;
+  color: #888;
+}
+
+.chat-search svg {
+  flex-shrink: 0;
+}
+
+.chat-search input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: white;
+  font-size: 12px;
+}
+
+.chat-search input::placeholder {
+  color: #777;
+}
+
+/* Список диалогов */
+
+.chat-list {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding-right: 3px;
+}
+
+.chat-item {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  flex-shrink: 0;
+  padding: 11px 9px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: white;
+  text-align: left;
+  transition: background .2s;
+}
+
+.chat-item:hover,
+.chat-item.selected {
+  border-color: #363636;
+  background: #292929;
+}
+
+.chat-item > div:nth-child(2) {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 5px;
+}
+
+.chat-item b {
+  overflow: hidden;
+  color: #eee;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chat-item span {
+  overflow: hidden;
+  color: #888;
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chat-item time {
+  align-self: start;
+  padding-top: 3px;
+  color: #777;
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.empty-search {
+  padding: 15px 8px;
+  color: #888;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* Кнопки внизу боковой панели */
+
+.messenger-sidebar > .button {
+  width: 100%;
+  flex-shrink: 0;
+  justify-content: flex-start;
+  min-height: 42px;
+}
+
+/* ==============================
+   15. ПРАВАЯ ПАНЕЛЬ
+============================== */
+
+.messenger-main {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: #101010;
+}
+
+/* Заголовок диалога */
+
+.conversation-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 76px;
+  flex-shrink: 0;
+  padding: 15px 25px;
+  border-bottom: 1px solid #303030;
+  background: #171717;
+}
+
+.conversation-header > div:nth-child(2) {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  gap: 5px;
+}
+
+.conversation-header b {
+  overflow: hidden;
+  color: #f1f1f1;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.conversation-header span {
+  color: #888;
+  font-size: 11px;
+}
+
+.conversation-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+/* Переписка */
+
+.conversation-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 17px;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 25px clamp(16px, 4vw, 42px);
+}
+
+.demo-notice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 13px 16px;
+  border: 1px solid #383838;
+  border-radius: 10px;
+  background: #202020;
+}
+
+.demo-notice > svg {
+  flex-shrink: 0;
+  color: #aaa;
+}
+
+.demo-notice p {
+  margin: 0;
+  color: #aaa;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.conversation-body .message-bubble {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: fit-content;
+  max-width: min(75%, 470px);
+  padding: 12px 15px;
+  border: 1px solid #383838;
+  border-radius: 12px;
+  background: #242424;
+  color: #eee;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.conversation-body .bubble-in {
+  align-self: flex-start;
+  border-bottom-left-radius: 4px;
+}
+
+.conversation-body .bubble-out {
+  align-self: flex-end;
+  border-color: #444;
+  background: #353535;
+  border-bottom-right-radius: 4px;
+}
+
+.message-bubble small {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  color: #888;
+  font-size: 9px;
+}
+
+/* Поле отправки */
+
+.message-compose {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  flex-shrink: 0;
+  padding: 17px 24px;
+  border-top: 1px solid #303030;
+  background: #171717;
+}
+
+.message-compose input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 45px;
+  padding: 0 14px;
+  border: 1px solid #383838;
+  border-radius: 9px;
+  outline: none;
+  background: #222;
+  color: #aaa;
+  font-size: 12px;
+}
+
+.message-compose input::placeholder {
+  color: #777;
+}
+
+.message-compose button {
+  width: 45px;
+  height: 45px;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  border: 1px solid #444;
+  border-radius: 9px;
+  background: #333;
+  color: white;
+}
+
+.message-compose button svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* Уведомление внизу */
+
+.messenger-main > .demo-notice:last-child {
+  flex-shrink: 0;
+  margin: 0;
+  border-radius: 0;
+  border-left: 0;
+  border-right: 0;
+  background: #222;
+}
+
+.messenger-main > .demo-notice button {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  margin-left: auto;
+  padding: 5px;
+  border: 0;
+  background: transparent;
+  color: #aaa;
+}
+
+/* ==============================
+   16. АДАПТАЦИЯ: ПЛАНШЕТ
+============================== */
+
+@media (max-width: 1000px) {
+  .site-header {
+    grid-template-columns: auto 1fr auto;
+    gap: 20px;
+  }
+
+  .site-nav {
+    gap: 16px;
+  }
+
+  .hero-section {
+    gap: 30px;
+  }
+
+  .messenger-page {
+    grid-template-columns: 260px minmax(0, 1fr);
+  }
+
+  .messenger-sidebar {
+    padding-inline: 13px;
+  }
+}
+
+/* ==============================
+   17. АДАПТАЦИЯ: МОБИЛЬНЫЙ
+============================== */
+
+@media (max-width: 720px) {
+  .shell {
+    width: calc(100% - 36px);
+  }
+
+  .site-header {
+    min-height: 72px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 13px;
+    padding-bottom: 13px;
+  }
+
+  .site-header > .brand-link {
+    margin-right: auto;
+  }
+
+  .site-nav {
+    display: none;
+    order: 4;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px 0;
+    border-top: 1px solid #303030;
+  }
+
+  .site-nav.nav-open {
+    display: flex;
+  }
+
+  .site-nav a {
+    padding: 12px 4px;
+  }
+
+  .header-actions {
+    gap: 7px;
+  }
+
+  .header-actions .button {
+    min-height: 38px;
+    padding: 9px 11px;
+    font-size: 11px;
+  }
+
+  .mobile-menu-button {
+    display: inline-grid;
+  }
+
+  .hero-section {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding-top: 65px;
+    padding-bottom: 65px;
+  }
+
+  .hero-copy {
+    max-width: 600px;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(39px, 9vw, 58px);
+  }
+
+  .hero-visual {
+    width: 100%;
+    max-width: 560px;
+    margin-inline: auto;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .about-section {
+    padding-top: 65px;
+    padding-bottom: 65px;
+  }
+
+  .features-section {
+    padding-top: 65px;
+    padding-bottom: 65px;
+  }
+
+  .features-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .messenger-page {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+
+  .messenger-sidebar {
+    width: 100%;
+    min-height: 0;
+    max-height: none;
+    overflow: visible;
+    padding: 17px;
+    border-right: 0;
+    border-bottom: 1px solid #303030;
+  }
+
+  .chat-list {
+    max-height: 245px;
+    min-height: 90px;
+    overflow-y: auto;
+  }
+
+  .messenger-sidebar > .button {
+    min-height: 40px;
+  }
+
+  .messenger-main {
+    width: 100%;
+    min-height: 560px;
+    height: 70vh;
+    height: 70dvh;
+    max-height: 850px;
+    overflow: hidden;
+  }
+
+  .conversation-header {
+    min-height: 68px;
+    padding: 12px 15px;
+  }
+
+  .conversation-body {
+    padding: 16px;
+    gap: 14px;
+  }
+
+  .message-compose {
+    padding: 12px;
+  }
+
+  .site-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 17px;
+  }
+}
+
+/* ==============================
+   18. МАЛЕНЬКИЕ ЭКРАНЫ
+============================== */
+
+@media (max-width: 420px) {
+  .shell {
+    width: calc(100% - 28px);
+  }
+
+  .brand {
+    font-size: 17px;
+  }
+
+  .header-actions .button {
+    padding-inline: 9px;
+  }
+
+  .hero-copy h1 {
+    font-size: 38px;
+    letter-spacing: -1.5px;
+  }
+
+  .hero-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .hero-actions .button {
+    width: 100%;
+  }
+
+  .preview-content {
+    grid-template-columns: 43px minmax(0, 1fr);
+  }
+
+  .preview-sidebar {
+    padding-inline: 4px;
+  }
+
+  .preview-main {
+    padding: 10px;
+  }
+
+  .floating-chip {
+    font-size: 9px;
+    padding: 8px 10px;
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-wide {
+    grid-column: auto;
+  }
+
+  .auth-modal {
+    padding: 27px 20px;
+  }
+
+  .conversation-actions {
+    gap: 5px;
+  }
+
+  .conversation-actions .icon-button {
+    width: 32px;
+    height: 32px;
+  }
+
+  .conversation-body .message-bubble {
+    max-width: 88%;
+  }
+
+  .message-compose {
+    gap: 7px;
+  }
+
+  .message-compose button {
+    width: 40px;
+    height: 43px;
+  }
+}
+
+/* ==============================
+   19. ПРОКРУТКА И АНИМАЦИИ
+============================== */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #444 transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-thumb {
+  border-radius: 10px;
+  background: #444;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* ==============================
+   20. ДОПОЛНИТЕЛЬНЫЕ СТИЛИ APP.JSX
+============================== */
+
+/* Ссылки и кнопки навигации */
+
+.nav-link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #999;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: color .2s;
+}
+
+.nav-link:hover {
+  color: #fff;
+}
+
+/* Дополнительные элементы превью */
+
+.chip-dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #aaa;
+}
+
+.preview-chat .avatar {
+  width: 32px;
+  height: 32px;
+}
+
+.preview-conversation .message-bubble {
+  max-width: 85%;
+}
+
+.preview-input svg {
+  flex-shrink: 0;
+}
+
+/* Пример переписки на главной */
+
+.landing-chat-showcase {
+  padding-top: 75px;
+  padding-bottom: 75px;
+}
+
+.showcase-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 25px;
+  margin-bottom: 30px;
+}
+
+.showcase-heading h2 {
+  margin: 0;
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(32px, 4vw, 46px);
+  line-height: 1.2;
+  letter-spacing: -1.5px;
+}
+
+.showcase-heading p {
+  max-width: 430px;
+  margin: 15px 0 0;
+  font-size: 13px;
+}
+
+.landing-chat-card {
+  overflow: hidden;
+  border: 1px solid #303030;
+  border-radius: 14px;
+  background: #191919;
+}
+
+.landing-chat-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 22px;
+  border-bottom: 1px solid #303030;
+}
+
+.landing-chat-top > div:nth-child(2) {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.landing-chat-top b {
+  font-size: 13px;
+}
+
+.landing-chat-top span:not(.demo-label) {
+  color: #888;
+  font-size: 11px;
+}
+
+.demo-label {
+  margin-left: auto;
+  padding: 6px 9px;
+  border: 1px solid #444;
+  border-radius: 6px;
+  color: #bbb;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.landing-chat-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 260px;
+  padding: 25px;
+}
+
+.landing-chat-messages .message-bubble {
+  max-width: min(75%, 470px);
+  padding: 12px 15px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.landing-chat-messages .message-bubble small {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+  margin-top: 5px;
+  color: #888;
+  font-size: 9px;
+}
+
+.landing-chat-bottom {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 22px;
+  border-top: 1px solid #303030;
+  color: #999;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.landing-chat-bottom svg {
+  flex-shrink: 0;
+}
+
+/* Страница примеров */
+
+.examples-page {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background: #101010;
+  isolation: isolate;
+}
+
+.examples-header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 82px;
+  border-bottom: 1px solid #292929;
+}
+
+.examples-header .brand-link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.back-arrow {
+  transform: rotate(180deg);
+}
+
+.examples-content {
+  position: relative;
+  z-index: 1;
+  padding-top: 65px;
+  padding-bottom: 65px;
+}
+
+.examples-intro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 30px;
+  margin: 25px 0 40px;
+}
+
+.examples-intro h1 {
+  margin: 0;
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(42px, 6vw, 65px);
+  line-height: 1.1;
+  letter-spacing: -2px;
+}
+
+.examples-intro p {
+  max-width: 360px;
+  margin: 0 0 5px;
+  font-size: 13px;
+}
+
+.examples-workspace {
+  display: grid;
+  grid-template-columns: 310px minmax(0, 1fr);
+  min-height: 530px;
+  overflow: hidden;
+  border: 1px solid #303030;
+  border-radius: 14px;
+  background: #171717;
+}
+
+.examples-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+  padding: 20px 15px;
+  border-right: 1px solid #303030;
+}
+
+.examples-list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.examples-list-heading > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.examples-list-heading span {
+  color: #888;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.examples-list-heading h2 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.examples-list-heading > svg {
+  color: #999;
+}
+
+.examples-list .chat-search {
+  flex-shrink: 0;
+}
+
+.examples-chat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.examples-conversation {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.examples-conversation .conversation-header {
+  min-height: 75px;
+}
+
+.examples-messages {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 22px;
+  min-height: 350px;
+  overflow-y: auto;
+  padding: 22px;
+}
+
+.examples-messages .demo-conversation {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.examples-messages .message-bubble {
+  max-width: min(75%, 470px);
+}
+
+.examples-footnote {
+  margin-top: 20px;
+  font-size: 11px;
+}
+
+/* Примечание в окне авторизации */
+
+.auth-demo-note {
+  margin: 18px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid #303030;
+  color: #888;
+  font-size: 10px !important;
+  line-height: 1.6;
+}
+
+/* Уведомления в мессенджере */
+
+.messenger-main > .demo-notice {
+  min-height: 55px;
+}
+
+.messenger-main > .demo-notice span {
+  color: #bbb;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* ==============================
+   21. АДАПТАЦИЯ ДОПОЛНИТЕЛЬНЫХ БЛОКОВ
+============================== */
+
+@media (max-width: 720px) {
+  .landing-chat-showcase {
+    padding-top: 50px;
+    padding-bottom: 50px;
+  }
+
+  .showcase-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .showcase-heading > .button {
+    width: 100%;
+  }
+
+  .landing-chat-messages {
+    min-height: 230px;
+    padding: 16px;
+  }
+
+  .landing-chat-messages .message-bubble {
+    max-width: 88%;
+  }
+
+  .landing-chat-bottom {
+    align-items: flex-start;
+    padding: 13px 15px;
+  }
+
+  .examples-header {
+    min-height: 70px;
+  }
+
+  .examples-content {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+
+  .examples-intro {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 25px;
+  }
+
+  .examples-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .examples-list {
+    border-right: 0;
+    border-bottom: 1px solid #303030;
+  }
+
+  .examples-chat-list {
+    max-height: 220px;
+  }
+
+  .examples-conversation {
+    min-height: 480px;
+  }
+
+  .examples-messages {
+    padding: 15px;
+  }
+
+  .examples-conversation .conversation-header {
+    padding-inline: 15px;
+  }
+
+  .examples-footnote {
+    line-height: 1.6;
+  }
+}
+
+@media (max-width: 420px) {
+  .examples-header .button {
+    min-height: 38px;
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+
+  .examples-intro h1 {
+    font-size: 42px;
+  }
+
+  .landing-chat-top {
+    padding: 14px;
+  }
+
+  .landing-chat-messages .message-bubble {
+    max-width: 92%;
+  }
+
+  .demo-label {
+    font-size: 8px;
+  }
+}
+
+/* Личные заметки */
+
+.notes-body {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.empty-chat {
+  flex: 1;
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px 20px;
+  color: #999;
+}
+
+.empty-chat-icon {
+  width: 62px;
+  height: 62px;
+  display: grid;
+  place-items: center;
+  border-radius: 20px;
+  background: #222;
+  color: #aaa;
+  margin-bottom: 18px;
+}
+
+.empty-chat h3 {
+  color: #eee;
+  font-size: 19px;
+  margin: 0 0 9px;
+}
+
+.empty-chat p {
+  max-width: 310px;
+  font-size: 14px;
+  line-height: 1.65;
+  margin: 0;
+  color: #888;
+}
+
+.notes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  width: 100%;
+}
+
+.note-item {
+  align-self: flex-end;
+  max-width: min(75%, 600px);
+  padding: 13px 16px;
+  border: 1px solid #353535;
+  border-radius: 15px 15px 4px 15px;
+  background: #222;
+  color: #eee;
+  overflow-wrap: anywhere;
+}
+
+.note-item p {
+  margin: 0;
+  white-space: pre-wrap;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.note-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 9px;
+  color: #888;
+  font-size: 11px;
+}
+
+.note-meta button {
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #888;
+  cursor: pointer;
+}
+
+.note-meta button:hover {
+  background: #333;
+  color: #fff;
+}
+
+.messenger-sidebar-bottom {
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+.message-compose input:not(:disabled) {
+  color: #eee;
+}
+
+.message-compose input:not(:disabled)::placeholder {
+  color: #777;
+}
+
+.message-compose button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+@media (max-width: 720px) {
+  .note-item {
+    max-width: 90%;
+  }
+}
